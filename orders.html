@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Orders – Admin</title>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial; background:#fff; padding:40px; }
+    .order { border-bottom:1px solid #eee; padding:15px 0; }
+  </style>
+</head>
+<body>
+
+<h2>Orders Dashboard</h2>
+<div id="orders"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB8glrOncExN9G6xSx3Mgf_0Ejp1VgKV2c",
+    authDomain: "goat-work-of-humanity.firebaseapp.com",
+    projectId: "goat-work-of-humanity",
+    storageBucket: "goat-work-of-humanity.firebasestorage.app",
+    messagingSenderId: "932731358218",
+    appId: "1:932731358218:web:df2fce295721ae515c23f3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const snap = await getDocs(collection(db, "orders"));
+  snap.forEach(d => {
+    const o = d.data();
+    orders.innerHTML += `<div class="order">
+      <strong>${o.customer}</strong><br>
+      ${o.email}<br>
+      ${o.address}<br>
+      Items: ${o.items.map(i => i.name).join(", ")}
+    </div>`;
+  });
+</script>
+
+</body>
+</html>

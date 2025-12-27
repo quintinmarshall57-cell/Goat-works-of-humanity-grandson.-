@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout – Goat Work of Humanity</title>
+  <meta charset="UTF-8">
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    body { font-family: Arial; background:#fff; padding:40px; max-width:600px; margin:auto; }
+    .item { border-bottom:1px solid #eee; padding:10px 0; }
+    input, button { width:100%; padding:12px; margin:8px 0; }
+    button { background:black; color:white; border:none; cursor:pointer; }
+  </style>
+</head>
+<body>
+
+<h2>Checkout</h2>
+<div id="cart"></div>
+
+<h3>Your Info</h3>
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email">
+<input id="address" placeholder="Shipping Address">
+
+<button onclick="placeOrder()">Place Order</button>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+  emailjs.init("YOUR_PUBLIC_KEY");
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB8glrOncExN9G6xSx3Mgf_0Ejp1VgKV2c",
+    authDomain: "goat-work-of-humanity.firebaseapp.com",
+    projectId: "goat-work-of-humanity",
+    storageBucket: "goat-work-of-humanity.firebasestorage.app",
+    messagingSenderId: "932731358218",
+    appId: "1:932731358218:web:df2fce295721ae515c23f3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const cartDiv = document.getElementById("cart");
+
+  cart.forEach(item => {
+    cartDiv.innerHTML += `<div class="item">${item.name} – $${item.price}</div>`;
+  });
+
+  window.placeOrder = async () => {
+    const orderData = {
+      customer: name.value,
+      email: email.value,
+      address: address.value,
+      items: cart.map(i => i.name).join(", ")
+    };
+
+    await addDoc(collection(db, "orders"), {
+      ...orderData,
+      created: new Date()
+    });
+
+    emailjs.send(
+      "YOUR_SERVICE_ID",
+      "YOUR_TEMPLATE_ID",
+      orderData
+    );
+
+    localStorage.removeItem("cart");
+    alert("Order placed! Confirmation email sent.");
+    window.location.href = "index.html";
+  };
+</script>
+
+</body>
+</html>

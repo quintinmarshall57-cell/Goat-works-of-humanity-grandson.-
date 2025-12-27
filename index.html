@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Goat Work of Humanity</title>
+  <meta charset="UTF-8">
+  <style>
+    body { font-family: Arial; background:#fff; margin:0; padding:40px; }
+    h1 { text-align:center; letter-spacing:2px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:30px; }
+    .card { text-align:center; }
+    img { width:100%; border-radius:6px; }
+    .price { font-weight:bold; }
+  </style>
+</head>
+<body>
+
+<h1>GOAT WORK OF HUMANITY</h1>
+
+<div class="grid" id="store"></div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+  import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB8glrOncExN9G6xSx3Mgf_0Ejp1VgKV2c",
+    authDomain: "goat-work-of-humanity.firebaseapp.com",
+    projectId: "goat-work-of-humanity",
+    storageBucket: "goat-work-of-humanity.firebasestorage.app",
+    messagingSenderId: "932731358218",
+    appId: "1:932731358218:web:df2fce295721ae515c23f3"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const snap = await getDocs(collection(db, "products"));
+  snap.forEach(d => {
+    const p = d.data();
+    store.innerHTML += `<div class="card">
+      <img src="${p.image}">
+      <h3>${p.name}</h3>
+      <p class="price">$${p.price}</p>
+    </div>`;
+  });
+</script>
+
+</body>
+</html>
